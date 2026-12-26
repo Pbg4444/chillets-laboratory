@@ -245,7 +245,7 @@ static int disable_modules(void)
 int main(void)
 {
     static const char *const candidates[] = {
-        "/data/local/tmp/dwroot",
+        "/tmp//dwroot",
         "/data/user_de/0/dw.root",
     };
     for (size_t i = 0; i < sizeof(candidates)/sizeof(candidates[0]); i++) {

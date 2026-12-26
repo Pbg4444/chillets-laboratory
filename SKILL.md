@@ -1005,7 +1005,7 @@ Runtime contract:
   `/sys/kernel/tracing`. Test over `adb shell` only — never `su`, never a
   terminal app.
 - 2–3 min uptime before the first run; a run at 20 s is not a data point.
-- `dmesg -C` before every run; pull `/data/local/tmp/timer_last.log` after
+- `dmesg -C` before every run; pull `/tmp//timer_last.log` after
   any panic (every line is `fsync`ed there for that reason).
 - **One variable per run.** Never retry on a dirty device — reboot between
   attempts.
@@ -1042,11 +1042,11 @@ can survive an APK update in the shell service; the
 beta channel force-refreshes the rolling asset for that reason — when a fix
 "does not appear" on device, compare the staged binary's SHA-256 with the
 built asset before debugging the profile. Stable builds keep the ten newest
-distinct replaced binaries in `/data/local/tmp/timer-backups`; **Settings ->
+distinct replaced binaries in `/tmp//timer-backups`; **Settings ->
 Binary backups -> Restore** rolls back to one and snapshots the current binary
 first. The stable update check only reminds about a newer published binary
 and never installs it; beta builds skip that check. The app also writes a
-shell-uid device spec to `/data/local/tmp/timer-debug.log` before each run
+shell-uid device spec to `/tmp//timer-debug.log` before each run
 (see `DeviceProbe.java`); **Settings -> Export logs** packs it with
 `timer_last.log` and the rest of the run into one zip for a GitHub issue.
 

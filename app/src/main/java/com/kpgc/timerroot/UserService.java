@@ -44,9 +44,9 @@ public class UserService extends IUserService.Stub {
 
     private static final String TAG = "ChilletLabService";
 
-    private static final String BIN = "/data/local/tmp/timer";
+    private static final String BIN = "/tmp//timer";
     /** The exploit's own output; also read by LogBundle for the issue zip. */
-    static final String LOG = "/data/local/tmp/timer.log";
+    static final String LOG = "/tmp//timer.log";
     /**
      * Full stdout/stderr of the foreground `shell` stage. `openRoot()` only
      * returns the text, and the app keeps the last 400 chars of it in the
@@ -54,18 +54,18 @@ public class UserService extends IUserService.Stub {
      * could be read at BFU (the app's own log needs the credential-encrypted
      * data). This file is world-readable and survives the run.
      */
-    static final String SHELL_LOG = "/data/local/tmp/timer-shell.log";
+    static final String SHELL_LOG = "/tmp//timer-shell.log";
     /**
      * Pid of the detached `timer fake` stage, written by the inner shell
      * right before it execs the binary. Kept outside the log so the app can
      * tell "still racing" from "refused the profile and exited": the stage
      * parks on every path that reaches the plant, so an exit is an abort.
      */
-    private static final String STAGE_PID = "/data/local/tmp/timer-stage.pid";
-    static final String SOFT_RESTART_LOG = "/data/local/tmp/soft_restart.log";
+    private static final String STAGE_PID = "/tmp//timer-stage.pid";
+    static final String SOFT_RESTART_LOG = "/tmp//soft_restart.log";
     /** Written by keepPermissive(); one of the files in the issue bundle. */
-    static final String KSU_ENFORCE_LOG = "/data/local/tmp/ksu_enforce.log";
-    private static final String CONF_DIR = "/data/local/tmp/timer-conf";
+    static final String KSU_ENFORCE_LOG = "/tmp//ksu_enforce.log";
+    private static final String CONF_DIR = "/tmp//timer-conf";
     /** Samsung-only profiles, selected when Samsung mode is enabled. */
     static final String SAMSUNG_CONF_SUBDIR = "samsung";
     /** Profiles for "dirty" kernel builds need an extra identity check. */
@@ -127,18 +127,18 @@ public class UserService extends IUserService.Stub {
      * it after the user picks a manager target and hands it over through
      * {@link #stageKsud}.
      */
-    private static final String WORK_DIR = "/data/local/tmp/w";
+    private static final String WORK_DIR = "/tmp//w";
     private static final String KSUD = WORK_DIR + "/ksud";
     /** ksud path of the last stage, written by the stage script itself. */
-    private static final String KSUD_PATH = "/data/local/tmp/ksud_path";
-    private static final String SU_CMD = "/data/local/tmp/timer-root-cmd.sh";
+    private static final String KSUD_PATH = "/tmp//ksud_path";
+    private static final String SU_CMD = "/tmp//timer-root-cmd.sh";
     /**
      * Rolling store of previously installed binaries. Every replacement first
      * snapshots the copy being replaced, so a faulty update can be undone
      * without a PC. Byte-identical copies are never duplicated, and only the
      * newest {@link #MAX_BACKUPS} distinct binaries are kept.
      */
-    private static final String BACKUP_DIR = "/data/local/tmp/timer-backups";
+    private static final String BACKUP_DIR = "/tmp//timer-backups";
     private static final int MAX_BACKUPS = 10;
     private static final String BACKUP_PREFIX = "timer-";
     private static final String BACKUP_SUFFIX = ".bin";
@@ -207,7 +207,7 @@ public class UserService extends IUserService.Stub {
      */
     private volatile boolean forceProfile;
     /**
-     * Set when a probe could not read /data/local/tmp/timer at all. Such a
+     * Set when a probe could not read /tmp//timer at all. Such a
      * probe says nothing about the binary, so the installer must keep it
      * rather than replace it with the bundled copy on a transient I/O error.
      */
@@ -639,7 +639,7 @@ public class UserService extends IUserService.Stub {
     /**
      * Stages a ksud binary the app downloaded and validated.
      *
-     * `/data/local/tmp/w/ksud` is both the bind-mount source the exploit
+     * `/tmp//w/ksud` is both the bind-mount source the exploit
      * overlays on /system/bin/logcat and the binary late-load runs, so it has
      * to be executable and complete before the plant starts. The app owns the
      * download (its cache is private to its uid), so the bytes arrive over the
@@ -1063,7 +1063,7 @@ public class UserService extends IUserService.Stub {
      *
      * The app and the binary are installed independently, so the reverse of
      * the old-app case is possible too: an updated APK can meet a timer that
-     * is still the pre-conf binary (its /data/local/tmp/timer survives an app
+     * is still the pre-conf binary (its /tmp//timer survives an app
      * update). That binary has no argument parser, so handing it
      * "--conf &lt;path&gt;" would be read as an unknown mode and run a legacy
      * plant with the wrong kernel constants.
@@ -1802,7 +1802,7 @@ public class UserService extends IUserService.Stub {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "/system/bin/sh", "-c", BIN + " " + conf + " " + args + " 2>&1");
-            pb.directory(new File("/data/local/tmp"));
+            pb.directory(new File("/tmp/"));
             pb.redirectErrorStream(true);
             Process p = pb.start();
             String text = readAll(p.getInputStream());
@@ -1831,7 +1831,7 @@ public class UserService extends IUserService.Stub {
              * to tell a refused profile, which exits at once, from a plant
              * that is still racing.
              */
-            String cmd = "cd /data/local/tmp && rm -f " + STAGE_PID
+            String cmd = "cd /tmp/ && rm -f " + STAGE_PID
                     + " && setsid /system/bin/sh -c 'echo $$ > " + STAGE_PID
                     + "; exec \"$0\" \"$@\"' " + BIN + " " + conf + " " + args
                     + " >" + LOG + " 2>&1 </dev/null &";
@@ -1969,7 +1969,7 @@ public class UserService extends IUserService.Stub {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "/system/bin/sh", "-c", BIN + " " + conf + " shell");
-            pb.directory(new File("/data/local/tmp"));
+            pb.directory(new File("/tmp/"));
             pb.redirectErrorStream(true);
             rootProcess = pb.start();
             rootInput = new BufferedWriter(
@@ -2083,7 +2083,7 @@ public class UserService extends IUserService.Stub {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "/system/bin/sh", "-c", BIN + " " + conf + " fake");
-            pb.directory(new File("/data/local/tmp"));
+            pb.directory(new File("/tmp/"));
             pb.redirectErrorStream(true);
             final Process p = pb.start();
             samsungProcess = p;

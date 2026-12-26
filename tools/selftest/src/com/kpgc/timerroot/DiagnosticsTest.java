@@ -152,7 +152,7 @@ public final class DiagnosticsTest {
      * "exited".
      */
     private static void abortReasons() {
-        String refused = "=== start pid=19964 argc=6 argv0=\"/data/local/tmp/timer\""
+        String refused = "=== start pid=19964 argc=6 argv0=\"/tmp//timer\""
                 + " argv1=\"--conf\" ===\n"
                 + "[-] conf release mismatch: conf=6.12.81-android16-6"
                 + " running=6.1.172-android14-11\n";

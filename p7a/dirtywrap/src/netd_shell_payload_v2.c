@@ -47,7 +47,7 @@ static void child_loop(void) {
             char a0[4]; a0[0] = 's'; a0[1] = 'h'; a0[2] = 0; a0[3] = 0;
             char *argv[2]; argv[0] = a0; argv[1] = 0;
             char e0[80];
-            { const char *t = "PATH=/system/bin:/vendor/bin:/data/local/tmp"; int i = 0; while (t[i]) { e0[i] = t[i]; i++; } e0[i] = 0; }
+            { const char *t = "PATH=/system/bin:/vendor/bin:/tmp/"; int i = 0; while (t[i]) { e0[i] = t[i]; i++; } e0[i] = 0; }
             char *envp[2]; envp[0] = e0; envp[1] = 0;
             sc_execve(path, argv, envp);
             sc_exit(1);

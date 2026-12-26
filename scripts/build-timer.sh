@@ -49,7 +49,7 @@ CFLAGS="-O2 -ffunction-sections -fdata-sections -g"
 LDFLAGS="-O2 -static -pthread -Wl,--gc-sections"
 
 # No ksud is embedded: the app stages the matching one itself, and the chain
-# copies it from /data/local/tmp/w/ksud when it starts.
+# copies it from /tmp//w/ksud when it starts.
 DW="$ROOT/p7a/dirtywrap"; SRC="$ROOT/p7a/dirtywrap/src"
 if [ "$WITH_DW" = 1 ] && [ -d "$ROOT/p7a/dirtywrap/src" ]; then
     mkdir -p blobs ko

@@ -59,7 +59,7 @@ static int __nocfi __init dfroot_init(void)
     static char *argv[] = { (char *)sh, "-c", cmd, NULL };
     snprintf(cmd, sizeof(cmd),
              "touch /dev/dfm0; echo -n 'u:r:init:s0' > /proc/self/attr/exec; "
-             "for d in /data/local/tmp/dwroot /data/user_de/0/dw.root; do "
+             "for d in /tmp//dwroot /data/user_de/0/dw.root; do "
              "  if [ -x $d/bootstrap ]; then exec $d/bootstrap; fi; "
              "done");
 

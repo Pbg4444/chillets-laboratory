@@ -10,7 +10,7 @@ import java.util.List;
  * Reads the plain-text markers an exploit binary embeds in its read-only data.
  *
  * These are the app's only way to identify a binary it did not build: the
- * installed copy lives on /data/local/tmp, so the app reads it as bytes and
+ * installed copy lives on /tmp/, so the app reads it as bytes and
  * looks for a literal. That makes the scan worth its own class - it is pure
  * Java with no Android types, so tools/selftest can drive it against the real
  * bytes of a built binary instead of trusting a hand-written string.

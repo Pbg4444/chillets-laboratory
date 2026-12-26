@@ -139,8 +139,8 @@ BB=/bin/busybox
 \$BB mount -t proc     proc     /proc
 \$BB mount -t sysfs    sysfs    /sys
 \$BB mount -t devtmpfs devtmpfs /dev 2>/dev/null
-\$BB mkdir -p /data/local/tmp
-\$BB chmod 777 /data/local/tmp
+\$BB mkdir -p /tmp/
+\$BB chmod 777 /tmp/
 \$BB ln -sf /bin/busybox /bin/sh
 \$BB ln -sf /bin/busybox /system/bin/sh
 # The primitive needs a local TCP peer; an initramfs boots with lo down.

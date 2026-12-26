@@ -25,7 +25,7 @@ import java.util.zip.ZipOutputStream;
  * Writes every log this app keeps into one zip for a GitHub issue.
  *
  * Reading is split by who is allowed to read what. The app process cannot open
- * anything under /data/local/tmp, and cannot see the shell user service's
+ * anything under /tmp/, and cannot see the shell user service's
  * files at all, so the run logs come back over the binder through
  * {@link IUserService#readLogFile}; the auto-root history and the UI session
  * log are ordinary app files and are read directly.

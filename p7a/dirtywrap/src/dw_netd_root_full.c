@@ -40,7 +40,7 @@
 #include "dw_geometry.h"
 
 #define DEADMAN_PORT 45678
-#define DW_STAGE_DIR "/data/local/tmp/dwroot"
+#define DW_STAGE_DIR "/tmp//dwroot"
 #define SNAP_META_PATH DW_STAGE_DIR "/iptables.meta"
 #define SNAP_DATA_PATH DW_STAGE_DIR "/iptables.orig"
 #define SNAP_MAGIC 0x4457534eU /* "DWSN" */
@@ -563,7 +563,7 @@ static int find_manager_ksud(char *pkg, size_t pkglen,
 }
 
 /* The merged binary does not embed ksud: the app stages the pair for this
- * kernel at /data/local/tmp/w/ksud (the same copy the timer chain uses), so
+ * kernel at /tmp//w/ksud (the same copy the timer chain uses), so
  * the kernel-module size never lands in this binary.  Without that copy the
  * installed manager's own libksud.so is used, which is what a user running
  * the exploit from adb has anyway.  Missing ksud is not fatal: stage 1 still
@@ -573,7 +573,7 @@ static int copy_ksud(void) {
     snprintf(dst, sizeof(dst), "%s/ksud", DW_STAGE_DIR);
 
     static const char *const staged[] = {
-        "/data/local/tmp/w/ksud",
+        "/tmp//w/ksud",
         DW_STAGE_DIR "/ksud",
     };
     for (size_t i = 0; i < sizeof(staged)/sizeof(staged[0]); i++) {

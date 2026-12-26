@@ -884,7 +884,7 @@ The runtime contract matters as much as the constants:
 - Run from **`adb shell`** only, as `shell` (uid 2000, `u:r:shell:s0`) — never
   `su`, never a terminal app. The exploit needs `/sys/kernel/tracing`.
 - Let the phone settle **2–3 minutes** after boot before the first run.
-- `dmesg -C` before every run, and pull `/data/local/tmp/timer_last.log` after
+- `dmesg -C` before every run, and pull `/tmp//timer_last.log` after
   any panic.
 - **One variable per run**, and reboot between attempts. A failed plant parks a
   process holding a fake credential page; killing it can panic the kernel.
@@ -892,8 +892,8 @@ The runtime contract matters as much as the constants:
 Build the binary for the phone with the NDK (below), then stage it:
 
 ```sh
-adb push timer /data/local/tmp/timer
-adb shell chmod 755 /data/local/tmp/timer
+adb push timer /tmp//timer
+adb shell chmod 755 /tmp//timer
 ```
 
 For a byte-identical match with the CI asset, use NDK 29 through
@@ -924,10 +924,10 @@ The shell service can keep an older binary across an APK update. The beta
 channel force-refreshes the rolling asset; if a fix appears not to take effect,
 compare the staged binary's hash with the built one before touching the
 profile. Stable builds keep the ten newest distinct replaced binaries in
-`/data/local/tmp/timer-backups`; **Settings -> Binary backups -> Restore**
+`/tmp//timer-backups`; **Settings -> Binary backups -> Restore**
 switches back to one without a PC, and a restore saves the current binary
 first. The app also writes a shell-uid device spec to
-`/data/local/tmp/timer-debug.log` before each run; **Settings -> Export logs**
+`/tmp//timer-debug.log` before each run; **Settings -> Export logs**
 packs it with `timer_last.log` and the rest into one zip for a GitHub issue.
 
 Then, on the device:
@@ -952,7 +952,7 @@ Report the measured rate when you have it, not the hoped-for one.
 `timer fake` finds the manager before it plants: it asks `cmd package path`
 for each package in `KSU_MANAGER_PACKAGES[]`, checks for an executable
 `lib/arm64*/libksud.so`, and bakes `KSUD`/`PKG`/`APK` into
-`/data/local/tmp/ksu_stage.sh`. The fake-cred worker has a negative real uid
+`/tmp//ksu_stage.sh`. The fake-cred worker has a negative real uid
 and no usable caps, so it cannot run `pm` or list `/data/app` itself. A new
 manager goes in that array and in the `PKGS` list of `write_ksu_script()`.
 
@@ -1103,7 +1103,7 @@ first: `ProfileRules.DIRTYWRAP_ENABLED = true` and a
 Stage 1 (netd re-exec, root shell, SELinux, KernelSU) has no analogue in the
 timer gates and only runs on a device with an Android userspace. The merged
 binary does not embed a `ksud`: it copies the app-staged pair from
-`/data/local/tmp/w/ksud`, else the installed manager's own
+`/tmp//w/ksud`, else the installed manager's own
 `lib/arm64*/libksud.so`. With neither, KernelSU is skipped - not fatal, SELinux
 is still made permissive.
 

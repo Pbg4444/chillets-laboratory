@@ -27,7 +27,7 @@ int uar466_engine_main(int argc, char **argv);
 void uar466_endgame(unsigned long cred, unsigned long slide);
 
 /*
- * Writes /data/local/tmp/ksu_stage.sh for the given KMI.  Implemented in
+ * Writes /tmp//ksu_stage.sh for the given KMI.  Implemented in
  * p7a/timer_p7a.c so manager discovery and the late-load flag matrix live in
  * one place instead of being copied into every endgame.
  */
