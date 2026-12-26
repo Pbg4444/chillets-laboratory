@@ -83,7 +83,7 @@ final class RunDiagnostics {
      * @param conf the kernel profile the run used, or "" if none was chosen.
      * @param binarySha sha256 of the exploit binary that was installed, or ""
      *             when it could not be read. Passed in because the app process
-     *             cannot read /data/local/tmp/timer; only the user service can.
+     *             cannot read /data/local/idk/timer; only the user service can.
      */
     static FailureClassifier.Verdict offer(Context context, String output,
                                            boolean ok, String mode, String conf,

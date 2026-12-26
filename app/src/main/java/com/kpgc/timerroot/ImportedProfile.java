@@ -14,7 +14,7 @@ import java.io.InputStream;
  * The authoritative copy lives in the app's device-protected files, so both
  * the activity and the boot service can read it before the first unlock. The
  * exploit, however, runs as shell and can only open files under
- * /data/local/tmp, so the service is handed the text over the binder
+ * /data/local/idk, so the service is handed the text over the binder
  * ({@link IUserService#pushProfile(String, String)}) and stages it there.
  *
  * Because the staged copy is a side effect that a reboot, an app update or a

@@ -11,7 +11,7 @@ import java.util.List;
  * The kernel profiles the shell user service has published, as reported by
  * {@link IUserService#listProfiles()}.
  *
- * The service is the only component that can read /data/local/tmp, so the
+ * The service is the only component that can read /data/local/idk, so the
  * picker cannot look at the conf files itself: it renders exactly the set the
  * exploit is able to open. Each entry carries what the selection uses — the
  * release it matches, its page size, whether it is a Samsung or dirty profile

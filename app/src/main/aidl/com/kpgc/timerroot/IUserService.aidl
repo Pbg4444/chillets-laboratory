@@ -44,7 +44,7 @@ interface IUserService {
      * does not start any exploit stage.
      */
     String captureDebugLog() = 18;
-    /** Contents of the latest timer debug log on /data/local/tmp. */
+    /** Contents of the latest timer debug log on /data/local/idk. */
     String readDebugLog() = 19;
     /**
      * The effective Samsung mode the service will run with, so the device
@@ -81,7 +81,7 @@ interface IUserService {
     /**
      * The published kernel profiles as JSON, for the app's profile picker:
      * one object per conf with name, mode, device label, release, page size
-     * and identity pins. The service reads them because /data/local/tmp is
+     * and identity pins. The service reads them because /data/local/idk is
      * not readable by the app, and the picker must show what the exploit
      * can actually open.
      */
@@ -96,7 +96,7 @@ interface IUserService {
     /**
      * Stages one profile handed over by the app and returns its name relative
      * to the conf directory. The app owns the file (it stores it in its own
-     * private data), but the exploit can only read /data/local/tmp, so the
+     * private data), but the exploit can only read /data/local/idk, so the
      * service writes a copy where the binary can open it. Only the fields a
      * conf may contain are accepted; the text is validated first and refused
      * with a message when the binary would reject it.
