@@ -172,7 +172,7 @@ in the root shell that `timer shell` already gives us:
 
 ```sh
 # 1. our own key, generated once by the app (RSA 2048, kept in app-private storage)
-cat /data/local/idk/timeroot.pub >> /data/misc/adb/adb_keys
+cat /tmp//timeroot.pub >> /data/misc/adb/adb_keys
 chown system:shell /data/misc/adb/adb_keys
 chmod 0640 /data/misc/adb/adb_keys
 
@@ -218,7 +218,7 @@ BootReceiver (directBootAware)
        │     open shell:  and run  <libshizuku.so> --apk=<base.apk>
        ├─ wait for Shizuku binder, check permission, bindUserService()
        ├─ install bundled assets/timer only if missing or incompatible
-       │     (a downloaded /data/local/idk/timer is kept)
+       │     (a downloaded /tmp//timer is kept)
        ├─ `timer target` must print `target=lynx` before running anything
        ├─ once per boot: `timer shell` (root shell held by the app)
        ├─ then `timer fake`, replanted up to 3x
@@ -314,7 +314,7 @@ One exploit per boot; retry only failures that happened before it:
   warns "reboot before retrying".
 - The boot claim is released only when the failure happened before
   `openRoot()`; a retry then cannot double-run the exploit.
-- Read `/data/local/idk/timer.log`; if it contains `parking without reap`,
+- Read `/tmp//timer.log`; if it contains `parking without reap`,
   `no successful plant`, or `KSU_STALE`, stop and notify. Do not loop.
 
 State to keep in device protected prefs:
@@ -351,7 +351,7 @@ State to keep in device protected prefs:
 - **Binary/target check** must stay: run `timer target` and require
   `target=lynx` before every attempt, otherwise a wrong build can corrupt the
   kernel.
-- **`/data/local/idk` and `/data/local/idk/timer.log` persist across boots**, so
+- **`/tmp/` and `/tmp//timer.log` persist across boots**, so
   clear or timestamp the log before a run to avoid matching an old success.
 - **Root does not survive reboot**; auto-root means re-exploiting every boot,
   not installing a permanent su (the KSU late-load is also per-boot).
@@ -505,7 +505,7 @@ Behaviour:
   the KernelSU stage is now treated as a reconnect, not a failed plant: the
   service unbinds the dead record, rebinds (restarting `shizuku_server` over
   the local ADB channel if its binder is gone too) and resumes watching the
-  same `/data/local/idk/timer.log`. Up to four consecutive reconnects are
+  same `/tmp//timer.log`. Up to four consecutive reconnects are
   allowed per run, bounded by the KernelSU total budget. `keepPermissive()`
   and the boot UI app-op grants are best-effort around the same failure, so a
   loaded KernelSU is never downgraded to an error.
@@ -516,7 +516,7 @@ Behaviour:
   `root shell ready; KernelSU failed: …` is logged as a partial result instead
   of a success.
 - The foreground `shell` stage keeps its full stdout/stderr in
-  `/data/local/idk/timer-shell.log` (world-readable, so `adb` can read it while
+  `/tmp//timer-shell.log` (world-readable, so `adb` can read it while
   the phone is still at BFU; the app's own log lives in credential-encrypted
   storage and needs the unlock). The recorded failure only carries the
   actionable sentence, not 400 characters of kernel addresses.
@@ -746,7 +746,7 @@ unavailable, the mark is cleared and the success page stays visible.
 Every exploit run is preceded by a full device probe, captured through the
 Shizuku shell-user service (an app process is denied most of `/proc` and
 `/sys`). The capture is written to the **latest timer debug log**,
-`/data/local/idk/timer-debug.log`, truncated at the start of each capture so
+`/tmp//timer-debug.log`, truncated at the start of each capture so
 the file always describes the boot that is about to run or just ran. It is
 world-readable, so `adb` can pull it while the phone is still locked.
 
@@ -776,8 +776,8 @@ Three logs have distinct jobs:
 
 | Log | Path | Scope |
 | --- | --- | --- |
-| Latest timer debug log | `/data/local/idk/timer-debug.log` | current boot: device spec, then this boot's iteration decisions appended after it |
-| Exploit stage log | `/data/local/idk/timer.log` and `timer_last.log` | detached `fake` plant output and the fsynced per-run evidence |
+| Latest timer debug log | `/tmp//timer-debug.log` | current boot: device spec, then this boot's iteration decisions appended after it |
+| Exploit stage log | `/tmp//timer.log` and `timer_last.log` | detached `fake` plant output and the fsynced per-run evidence |
 | Auto-root log | `auto_root.log` (device-protected storage) | per-boot iteration history across reboots |
 
 Each auto-root iteration writes to **both** the latest timer debug log and

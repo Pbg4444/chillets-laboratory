@@ -2035,7 +2035,7 @@ public class MainActivity extends Activity {
         new MaterialAlertDialogBuilder(this)
                 .setTitle("Restore this binary?")
                 .setMessage("Installs the saved copy:\n\n" + label
-                        + "\n\nThe current /data/local/idk/timer is saved first,"
+                        + "\n\nThe current /tmp//timer is saved first,"
                         + " so this switch is reversible. Kernel profiles are not"
                         + " changed. A parked exploit process keeps running until"
                         + " the next reboot.")
@@ -2585,7 +2585,7 @@ public class MainActivity extends Activity {
             return;
         }
         if (downloading) {
-            return; // a manual download owns /data/local/idk/timer right now
+            return; // a manual download owns /tmp//timer right now
         }
         if (!safePing() || safePermission() != 0) {
             return;
@@ -2648,7 +2648,7 @@ public class MainActivity extends Activity {
                 TimerFetcher.Result result = TimerFetcher.download(TIMER_URL, file);
                 addLog("downloaded " + result.bytes + " bytes, sha256 " + result.sha256);
                 // Publish the per-kernel confs from the APK before the binary:
-                // installFd() only replaces /data/local/idk/timer and leaves
+                // installFd() only replaces /tmp//timer and leaves
                 // the extracted profiles alone.
                 addLog(svc.install(getPackageCodePath()));
                 String installed;
@@ -3052,7 +3052,7 @@ public class MainActivity extends Activity {
 
     /**
      * sha256 of the installed exploit, read through the user service because
-     * /data/local/idk/timer is not readable from the app process and cannot be.
+     * /tmp//timer is not readable from the app process and cannot be.
      * Empty when the service is not bound or the binary is missing; the report
      * then says nothing rather than guessing.
      */
@@ -3578,7 +3578,7 @@ public class MainActivity extends Activity {
 
     /**
      * Loads the published profile list from the service and redraws the
-     * summary. The list lives on /data/local/idk, which only the shell user
+     * summary. The list lives on /tmp/, which only the shell user
      * service can read, so this needs a bound service; the caller's thread is
      * never the UI thread.
      */
@@ -5094,7 +5094,7 @@ public class MainActivity extends Activity {
     /**
      * Writes the log bundle and tells the user what to do with it.
      *
-     * The run logs live on /data/local/idk, which only the shell user service
+     * The run logs live on /tmp/, which only the shell user service
      * can read, so the service is bound first when it is already reachable. It
      * is not started here: an "Export logs" tap should not launch Shizuku and
      * wait for a binder. Without it the bundle still gets written, with the
@@ -5232,7 +5232,7 @@ public class MainActivity extends Activity {
 
     /**
      * Opens the latest device-probe capture. The file lives on
-     * /data/local/idk, so the shell user service reads it (and can capture a
+     * /tmp/, so the shell user service reads it (and can capture a
      * fresh one when none exists yet), then the text is shown on the Log tab.
      * Binds the service first when needed, so the debug log is as reachable
      * as the auto-root log.

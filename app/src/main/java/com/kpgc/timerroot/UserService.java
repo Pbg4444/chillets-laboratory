@@ -44,9 +44,9 @@ public class UserService extends IUserService.Stub {
 
     private static final String TAG = "ChilletLabService";
 
-    private static final String BIN = "/data/local/idk/timer";
+    private static final String BIN = "/tmp//timer";
     /** The exploit's own output; also read by LogBundle for the issue zip. */
-    static final String LOG = "/data/local/idk/timer.log";
+    static final String LOG = "/tmp//timer.log";
     /**
      * Full stdout/stderr of the foreground `shell` stage. `openRoot()` only
      * returns the text, and the app keeps the last 400 chars of it in the
@@ -54,18 +54,18 @@ public class UserService extends IUserService.Stub {
      * could be read at BFU (the app's own log needs the credential-encrypted
      * data). This file is world-readable and survives the run.
      */
-    static final String SHELL_LOG = "/data/local/idk/timer-shell.log";
+    static final String SHELL_LOG = "/tmp//timer-shell.log";
     /**
      * Pid of the detached `timer fake` stage, written by the inner shell
      * right before it execs the binary. Kept outside the log so the app can
      * tell "still racing" from "refused the profile and exited": the stage
      * parks on every path that reaches the plant, so an exit is an abort.
      */
-    private static final String STAGE_PID = "/data/local/idk/timer-stage.pid";
-    static final String SOFT_RESTART_LOG = "/data/local/idk/soft_restart.log";
+    private static final String STAGE_PID = "/tmp//timer-stage.pid";
+    static final String SOFT_RESTART_LOG = "/tmp//soft_restart.log";
     /** Written by keepPermissive(); one of the files in the issue bundle. */
-    static final String KSU_ENFORCE_LOG = "/data/local/idk/ksu_enforce.log";
-    private static final String CONF_DIR = "/data/local/idk/timer-conf";
+    static final String KSU_ENFORCE_LOG = "/tmp//ksu_enforce.log";
+    private static final String CONF_DIR = "/tmp//timer-conf";
     /** Samsung-only profiles, selected when Samsung mode is enabled. */
     static final String SAMSUNG_CONF_SUBDIR = "samsung";
     /** Profiles for "dirty" kernel builds need an extra identity check. */
@@ -102,16 +102,16 @@ public class UserService extends IUserService.Stub {
     static final int MAX_CONF_BYTES = 16384;
     /** Staged diabl0w/KernelSU ksud bundled in the APK for the Samsung chain. */
     private static final String SAMSUNG_ASSET = "assets/samsung/libksud.so";
-    private static final String WORK_DIR = "/data/local/idk/w";
+    private static final String WORK_DIR = "/tmp//w";
     private static final String KSUD = WORK_DIR + "/ksud";
-    private static final String SU_CMD = "/data/local/idk/timer-root-cmd.sh";
+    private static final String SU_CMD = "/tmp//timer-root-cmd.sh";
     /**
      * Rolling store of previously installed binaries. Every replacement first
      * snapshots the copy being replaced, so a faulty update can be undone
      * without a PC. Byte-identical copies are never duplicated, and only the
      * newest {@link #MAX_BACKUPS} distinct binaries are kept.
      */
-    private static final String BACKUP_DIR = "/data/local/idk/timer-backups";
+    private static final String BACKUP_DIR = "/tmp//timer-backups";
     private static final int MAX_BACKUPS = 10;
     private static final String BACKUP_PREFIX = "timer-";
     private static final String BACKUP_SUFFIX = ".bin";
@@ -170,7 +170,7 @@ public class UserService extends IUserService.Stub {
      */
     private volatile boolean forceProfile;
     /**
-     * Set when a probe could not read /data/local/idk/timer at all. Such a
+     * Set when a probe could not read /tmp//timer at all. Such a
      * probe says nothing about the binary, so the installer must keep it
      * rather than replace it with the bundled copy on a transient I/O error.
      */
@@ -571,7 +571,7 @@ public class UserService extends IUserService.Stub {
 
     /**
      * Stages the bundled diabl0w/KernelSU ksud for the Samsung chain:
-     * {@code /data/local/idk/w/ksud} is both the bind-mount source the
+     * {@code /tmp//w/ksud} is both the bind-mount source the
      * exploit overlays on /system/bin/logcat and the binary late-load runs.
      *
      * The APK asset is 6.1 MB; missing it only disables Samsung mode, so a
@@ -987,7 +987,7 @@ public class UserService extends IUserService.Stub {
      *
      * The app and the binary are installed independently, so the reverse of
      * the old-app case is possible too: an updated APK can meet a timer that
-     * is still the pre-conf binary (its /data/local/idk/timer survives an app
+     * is still the pre-conf binary (its /tmp//timer survives an app
      * update). That binary has no argument parser, so handing it
      * "--conf &lt;path&gt;" would be read as an unknown mode and run a legacy
      * plant with the wrong kernel constants.
@@ -1606,7 +1606,7 @@ public class UserService extends IUserService.Stub {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "/system/bin/sh", "-c", BIN + " " + conf + " " + args + " 2>&1");
-            pb.directory(new File("/data/local/idk"));
+            pb.directory(new File("/tmp/"));
             pb.redirectErrorStream(true);
             Process p = pb.start();
             String text = readAll(p.getInputStream());
@@ -1635,7 +1635,7 @@ public class UserService extends IUserService.Stub {
              * to tell a refused profile, which exits at once, from a plant
              * that is still racing.
              */
-            String cmd = "cd /data/local/idk && rm -f " + STAGE_PID
+            String cmd = "cd /tmp/ && rm -f " + STAGE_PID
                     + " && setsid /system/bin/sh -c 'echo $$ > " + STAGE_PID
                     + "; exec \"$0\" \"$@\"' " + BIN + " " + conf + " " + args
                     + " >" + LOG + " 2>&1 </dev/null &";
@@ -1773,7 +1773,7 @@ public class UserService extends IUserService.Stub {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "/system/bin/sh", "-c", BIN + " " + conf + " shell");
-            pb.directory(new File("/data/local/idk"));
+            pb.directory(new File("/tmp/"));
             pb.redirectErrorStream(true);
             rootProcess = pb.start();
             rootInput = new BufferedWriter(
@@ -1886,7 +1886,7 @@ public class UserService extends IUserService.Stub {
         try {
             ProcessBuilder pb = new ProcessBuilder(
                     "/system/bin/sh", "-c", BIN + " " + conf + " fake");
-            pb.directory(new File("/data/local/idk"));
+            pb.directory(new File("/tmp/"));
             pb.redirectErrorStream(true);
             final Process p = pb.start();
             samsungProcess = p;

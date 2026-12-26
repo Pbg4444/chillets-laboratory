@@ -74,7 +74,7 @@ public class AutoRootService extends Service {
     /**
      * sha256 of the exploit that was installed for this attempt, or "". Set
      * right after install() and read when the outcome is classified; the app
-     * process cannot read /data/local/idk/timer, so this has to be captured
+     * process cannot read /tmp//timer, so this has to be captured
      * while the service is still reachable rather than looked up at report
      * time.
      */
@@ -1104,7 +1104,7 @@ public class AutoRootService extends Service {
                     AutoRoot.setKsuStartedAt(this, stageStart);
                 }
                 /*
-                 * runDetached() truncates /data/local/idk/timer.log, so
+                 * runDetached() truncates /tmp//timer.log, so
                  * anything read from here on belongs to this run.
                  */
                 String started = service.runDetached("fake");
@@ -1357,7 +1357,7 @@ public class AutoRootService extends Service {
     /**
      * Writes one auto-root boot-iteration line to both logs: AutoRoot's own
      * device-protected history (survives a reboot, readable at BFU) and the
-     * latest timer debug log on /data/local/idk, appended after the device
+     * latest timer debug log on /tmp/, appended after the device
      * probe so the decisions sit next to the spec they explain. The debug
      * copy is best-effort: without a bound shell user service there is
      * nothing to append through, and the history line still lands.

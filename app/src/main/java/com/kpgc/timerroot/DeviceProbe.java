@@ -11,7 +11,7 @@ import java.util.Locale;
 
 /**
  * Debug logger: captures every device detail the shell user service can read
- * and appends it to the latest timer debug log on /data/local/idk.
+ * and appends it to the latest timer debug log on /tmp/.
  *
  * The point is evidence for a failed port. An app process (untrusted_app) is
  * denied most of /proc and /sys, so the capture runs inside the Shizuku user
@@ -24,22 +24,22 @@ import java.util.Locale;
  *  - the latest timer debug log ({@link #DEBUG_LOG}) holds the current
  *    boot's device spec; it is truncated when a new capture starts, so the
  *    file always describes the run that is about to happen (or just
- *    happened). The exploit's own /data/local/idk/timer.log and
- *    /data/local/idk/timer_last.log stay untouched.
+ *    happened). The exploit's own /tmp//timer.log and
+ *    /tmp//timer_last.log stay untouched.
  *  - the auto-root log (AutoRoot.log(), device-protected storage) keeps the
- *    per-boot iteration history across reboots, because /data/local/idk is
+ *    per-boot iteration history across reboots, because /tmp/ is
  *    only readable over adb while the phone is unlocked.
  */
 final class DeviceProbe {
 
     /** World-readable, so adb can read it while the device is still locked. */
-    static final String DEBUG_LOG = "/data/local/idk/timer-debug.log";
+    static final String DEBUG_LOG = "/tmp//timer-debug.log";
     /**
      * The binary's own line-by-line, fsynced transcript of the last run. Not
      * read by the app normally, but it is the copy that survives a panic, so
      * the issue bundle carries it.
      */
-    static final String LAST_LOG = "/data/local/idk/timer_last.log";
+    static final String LAST_LOG = "/tmp//timer_last.log";
     private static final int LOG_LIMIT = 256 * 1024;
     private static final SimpleDateFormat STAMP =
             new SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.US);
@@ -104,15 +104,15 @@ final class DeviceProbe {
                         + "grep -m1 '^kernelsu' /proc/modules 2>/dev/null"));
         sb.append("-- exploit state --\n");
         sb.append(entry(service, "binary",
-                "ls -l /data/local/idk/timer 2>&1; "
-                        + "sha256sum /data/local/idk/timer 2>/dev/null"));
+                "ls -l /tmp//timer 2>&1; "
+                        + "sha256sum /tmp//timer 2>/dev/null"));
         sb.append(entry(service, "profiles",
-                "ls -R /data/local/idk/timer-conf 2>&1 | head -n 60"));
+                "ls -R /tmp//timer-conf 2>&1 | head -n 60"));
         sb.append(entry(service, "imported_profiles",
-                "ls -l /data/local/idk/timer-conf-pushed 2>&1"));
+                "ls -l /tmp//timer-conf-pushed 2>&1"));
         sb.append(entry(service, "binary_backups",
-                "ls -l /data/local/idk/timer-backups 2>&1 | head -n 20"));
-        sb.append(entry(service, "ksud", "ls -l /data/local/idk/w/ksud 2>&1"));
+                "ls -l /tmp//timer-backups 2>&1 | head -n 20"));
+        sb.append(entry(service, "ksud", "ls -l /tmp//w/ksud 2>&1"));
         sb.append("-- environment --\n");
         sb.append(entry(service, "tracing",
                 "ls /sys/kernel/tracing 2>&1 | head -n 12; "

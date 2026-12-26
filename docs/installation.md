@@ -88,25 +88,25 @@ Install it from the app after Shizuku is connected, under **Settings -> Exploit*
 
 Both actions:
 
-1. copy the binary to `/data/local/idk/timer` (mode `0755`);
-2. extract `assets/conf/**.conf` to `/data/local/idk/timer-conf`;
+1. copy the binary to `/tmp//timer` (mode `0755`);
+2. extract `assets/conf/**.conf` to `/tmp//timer-conf`;
 3. run `timer target`.
 
 A profile imported in **Settings -> Kernel profile** is not part of that
-directory: it is staged at `/data/local/idk/timer-conf-pushed`, which the
+directory: it is staged at `/tmp//timer-conf-pushed`, which the
 install step never wipes, so an app update cannot drop the user's import.
 
 **Prepare binary** is the only action that replaces an already installed
 binary. Every other install path (Install channel, the auto-root boot run)
-refreshes the profiles and keeps the installed `/data/local/idk/timer` as long
+refreshes the profiles and keeps the installed `/tmp//timer` as long
 as it speaks this app's protocol, so a binary fetched with **Download exploit**
 is never replaced by an older copy bundled in the APK. Press **Prepare
 binary** explicitly to go back to the bundled build.
 
 ### Binary backups and rollback
 
-Before any install replaces `/data/local/idk/timer`, the copy being replaced
-is saved under `/data/local/idk/timer-backups`. The ten newest distinct
+Before any install replaces `/tmp//timer`, the copy being replaced
+is saved under `/tmp//timer-backups`. The ten newest distinct
 binaries are kept. Byte-identical copies are never stored twice, so repeatedly
 downloading the same build cannot push the other saved copies out.
 
@@ -163,7 +163,7 @@ lives in a HOCON file under `conf/`, and the app picks the file at runtime:
 `UserService` extracts the confs, chooses the first match, and runs:
 
 ```
-/data/local/idk/timer --conf /data/local/idk/timer-conf/<match>.conf shell
+/tmp//timer --conf /tmp//timer-conf/<match>.conf shell
 ```
 
 `--conf` is mandatory. You can also pass it to a manually built binary, which
@@ -178,7 +178,7 @@ The app also passes `--protocol 3`, the app/binary interface version:
 - An old app that starts the new binary without `--conf`/`--protocol` gets a
   refusal: `OLD_APP_DETECTED app_protocol=0 required=3`. Update the app and
   install the exploit again.
-- An old binary left in `/data/local/idk` from before the conf rewrite is
+- An old binary left in `/tmp/` from before the conf rewrite is
   detected by scanning for the literal `TIMER_PROTOCOL=2` marker, without
   executing it, and refused. Press **Download exploit** (or **Prepare**) again.
 - Manual `--conf <file>` runs are still allowed without `--protocol` for
@@ -193,7 +193,7 @@ device=lynx
 kernel=6.1.162-android14-11-g9dd05ae3a1de-ab16261587
 pagesize=4096
 profile=6.1.162-android14-11-g9dd05ae3a1de-ab16261587.conf
-conf=/data/local/idk/timer-conf/6.1.162-android14-11-g9dd05ae3a1de-ab16261587.conf
+conf=/tmp//timer-conf/6.1.162-android14-11-g9dd05ae3a1de-ab16261587.conf
 timer_site=0xffffffc008192f7c
 ```
 
@@ -255,7 +255,7 @@ kernel, `ksud` state, KernelSU state, SELinux mode and seccomp filter mode.
   ids without arming a timer; it is safe to run repeatedly.
 - **Device debug log** — capture the full device spec (kernel boot
   parameters, CPU/memory, SELinux, resolved profile) into
-  `/data/local/idk/timer-debug.log` and show it in the Log tab. The same
+  `/tmp//timer-debug.log` and show it in the Log tab. The same
   capture runs automatically before every exploit run, on both the manual
   and auto-root paths.
 
@@ -278,7 +278,7 @@ auto-root/restart decisions. **Copy** puts the buffer on the clipboard;
 **Exploit**
 
 - **Prepare binary** — install the copy bundled in the APK, replacing whatever
-  is at `/data/local/idk/timer`.
+  is at `/tmp//timer`.
 - **Download exploit** — fetch the latest release binary and install it with
   the confs. A byte-identical download is left in place instead of replacing
   the installed copy.
@@ -325,7 +325,7 @@ See [Profile matching rules](supported-devices.md#profile-matching-rules).
   exploit already ran this boot.
 - **Install channel** — one-time persistent localhost ADB setup (see below).
 - **View auto-root log** — open the rotating auto-root history in the Log tab.
-- **View debug log** — open `/data/local/idk/timer-debug.log` in the Log tab.
+- **View debug log** — open `/tmp//timer-debug.log` in the Log tab.
   It carries the kernel boot parameters, resolved profile and this boot's
   iteration decisions, and is captured automatically before every exploit run.
 
@@ -423,7 +423,7 @@ A `directBootAware` receiver handles `LOCKED_BOOT_COMPLETED`, starts the
 2. reuses or starts `shizuku_server` over `127.0.0.1:5555`;
 3. waits for the Shizuku binder, checks the permission and binds the user
    service;
-4. installs the bundled asset only when no usable `/data/local/idk/timer` is
+4. installs the bundled asset only when no usable `/tmp//timer` is
    present (a downloaded build is kept), requires `target=lynx`, and runs
    `timer shell`;
 5. runs `timer fake` (late-loads KernelSU and clears enforcing), replanting up
@@ -456,7 +456,7 @@ opportunistic.
   itself never requires unlocking.
 - **Root never survives a reboot.** Auto-root re-runs the exploit each boot; it
   does not install a permanent `su`.
-- **`/data/local/idk/timer.log` persists across boots.** The app timestamps and
+- **`/tmp//timer.log` persists across boots.** The app timestamps and
   clears the run before matching a result.
 - Use **View auto-root log** to see the boot decisions, prestart retries,
   stage changes and failure reason.

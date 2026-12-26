@@ -116,7 +116,7 @@ int main(int argc, char **argv)
         close(fd);
         if (n <= 0)
             continue;
-        snprintf(out, sizeof(out), "/data/local/idk/raw_cpu%d.bin", c);
+        snprintf(out, sizeof(out), "/tmp//raw_cpu%d.bin", c);
         int of = open(out, O_WRONLY | O_CREAT | O_TRUNC, 0644);
         if (of >= 0) {
             (void)!write(of, buf, (size_t)n);
